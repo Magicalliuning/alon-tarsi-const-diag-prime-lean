@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Zappa's Constant-Diagonal Alon-Tarsi Extension for Prime Orders"
+  description: >-
+    Unconditional pure-Mathlib Lean 4 formalization of Drisko's (1998) theorem (EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime): for every prime p, the numbers of even and odd Latin squares of order p with constant main diagonal differ.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "20B30"]
+
+sources:
+  - title: "Proof of the Alon-Tarsi conjecture for n = 2^r p"
+    authors:
+      - "A. A. Drisko"
+    type: "article"
+    location: "Electron. J. Combin. 5 (1998), R28"
+    relationship: "formalizes"
+    note: "Self-contained proof via simultaneous cyclic row/column ZMod p action, fixed-point circulant sign invariance, and Wilson's theorem."
+  - title: "Formal Conjectures: Other/EvenOddLatinSquares.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/EvenOddLatinSquares.lean"
+    type: "formalization"
+    location: "FormalConjectures/Other/EvenOddLatinSquares.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the full unconditional statement of EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "Lean 4.35.0, Mathlib, lake comparator with NanoDa and con-ron"
+      cost:
+        wall_time: "under 30 minutes"
+        spend_usd: "not tracked"
+      notes: "Self-contained proof via simultaneous cyclic row/column ZMod p action, fixed-point circulant sign invariance, and Wilson's theorem."
+
+verification:
+  lean_version: "4.35.0"
+  toolchain: "leanprover/lean4:v4.35.0"
+  mathlib_rev: "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  build_command: "lake build"
+  comparator_config: "comparator.json"
+  external_kernels:
+    - "nanoda_bin"
+    - "con-ron"
+
+targets:
+  - name: "EvenOddLatinSquares.alon_tarsi.variants.const_diag_prime"
+    source_file: "FormalConjectures/Other/EvenOddLatinSquares.lean"
+    challenge_file: "Challenge.lean"
+    solution_file: "Solution.lean"
+    status: "proved"
